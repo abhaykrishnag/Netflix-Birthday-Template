@@ -21,16 +21,11 @@ const skipIntro =
 // INTRO SOUND
 // =====================================================
 
-introVideo.muted = false;
-
+introVideo.muted = true;
 introVideo.volume = 1;
 
 introVideo.play().catch(() => {
-
-  console.log(
-    "Browser blocked autoplay with sound."
-  );
-
+    console.log("Autoplay blocked.");
 });
 
 
