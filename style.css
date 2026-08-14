@@ -1,0 +1,1522 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+:root {
+
+  --red: #e50914;
+
+  --black: #000;
+
+  --dark: #141414;
+
+  --text: #fff;
+
+  --muted: #b3b3b3;
+
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+body {
+
+  background: #000;
+
+  color: #fff;
+
+  font-family:
+    "Montserrat",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+
+  overflow-x: hidden;
+
+}
+
+
+button {
+  font: inherit;
+}
+
+
+.hidden {
+  display: none !important;
+}
+
+
+
+/* =====================================================
+   BACK TO PROFILE
+===================================================== */
+
+.back-profile-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+
+  font-size: 28px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  padding: 4px 2px;
+
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.back-profile-btn:hover {
+  color: #ccc;
+  transform: translateX(-3px);
+}
+
+
+/* =====================================================
+   NETFLIX LOGO
+===================================================== */
+
+.netflix-logo {
+  width: 100px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+.intro-screen {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  background: #000;
+
+}
+
+
+.intro-video {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  background: #000;
+
+}
+
+
+.intro-overlay {
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+}
+
+
+.intro-overlay .netflix-logo {
+
+  position: absolute;
+
+  top: 45px;
+
+  left: 55px;
+
+  font-size: 32px;
+
+}
+
+
+.skip-btn {
+
+  position: absolute;
+
+  right: 35px;
+
+  bottom: 35px;
+
+  border: 1px solid
+    rgba(255,255,255,.65);
+
+  background:
+    rgba(0,0,0,.5);
+
+  color: #fff;
+
+  padding: 10px 18px;
+
+  border-radius: 4px;
+
+  cursor: pointer;
+
+  pointer-events: auto;
+
+  transition: .2s;
+
+}
+
+
+.skip-btn:hover {
+
+  background: #fff;
+
+  color: #000;
+
+}
+
+
+/* =====================================================
+   PROFILE SCREEN
+===================================================== */
+
+.profiles-screen {
+
+  min-height: 100vh;
+
+  background: #000;
+
+}
+
+
+.profile-header {
+
+  height: 70px;
+
+  padding: 25px 55px;
+
+}
+
+
+.profile-content {
+
+  min-height:
+    calc(100vh - 70px);
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  margin-top: -45px;
+
+}
+
+
+.profile-content h1 {
+
+  font-size:
+    clamp(34px, 4vw, 52px);
+
+  font-weight: 400;
+
+  margin-bottom: 42px;
+
+}
+
+
+.profile-list {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: flex-start;
+
+  gap: 30px;
+
+}
+
+
+.profile-card {
+
+  border: 0;
+
+  background: transparent;
+
+  color: #fff;
+
+  cursor: pointer;
+
+  width: 190px;
+
+  transition:
+    transform .2s ease;
+
+}
+
+
+.profile-card:hover {
+
+  transform: scale(1.06);
+
+}
+
+
+.profile-card:hover
+.profile-image-wrap {
+
+  border-color: #fff;
+
+}
+
+
+.profile-image-wrap {
+
+  width: 150px;
+
+  height: 150px;
+
+  margin: auto;
+
+  border: 3px solid transparent;
+
+  overflow: hidden;
+
+  border-radius: 4px;
+
+  transition:
+    border-color .2s;
+
+  background: #333;
+
+}
+
+
+.profile-image {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+}
+
+
+.profile-name {
+
+  display: block;
+
+  margin-top: 15px;
+
+  color: #808080;
+
+  font-size: 18px;
+
+  transition: color .2s;
+
+}
+
+
+.profile-card:hover
+.profile-name {
+
+  color: #fff;
+
+}
+
+
+.profile-hint {
+
+  margin-top: 55px;
+
+  color: #666;
+
+  font-size: 13px;
+
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 72px;
+
+  z-index: 50;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 0 4%;
+
+  transition:
+    background .3s;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0,0,0,.85),
+      transparent
+    );
+
+}
+
+
+.navbar.scrolled {
+
+  background: #141414;
+
+}
+
+.nav-left .netflix-logo {
+  width: 100px;
+}
+
+.nav-left,
+.nav-right {
+
+  display: flex;
+
+  align-items: center;
+
+}
+
+
+.nav-left {
+
+  gap: 24px;
+
+}
+
+
+.nav-left a {
+
+  color: #ddd;
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  transition: color .2s;
+
+}
+
+
+.nav-left a:hover {
+
+  color: #fff;
+
+}
+
+
+.nav-right {
+
+  gap: 18px;
+
+}
+
+
+.icon-btn {
+
+  background: none;
+
+  color: #fff;
+
+  border: 0;
+
+  font-size: 29px;
+
+  cursor: pointer;
+
+}
+
+
+.kids-label {
+
+  font-size: 12px;
+
+  color: #ddd;
+
+}
+
+
+.nav-avatar {
+
+  width: 34px;
+
+  height: 34px;
+
+  border-radius: 4px;
+
+  object-fit: cover;
+
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+
+  height:
+    min(90vh, 780px);
+
+  min-height: 600px;
+
+  position: relative;
+
+  overflow: hidden;
+
+}
+
+
+.hero-image {
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: center;
+
+}
+
+
+.hero-overlay {
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+
+    linear-gradient(
+      90deg,
+      #000 0%,
+      rgba(0,0,0,.75) 22%,
+      rgba(0,0,0,.25) 60%,
+      rgba(0,0,0,.1) 100%
+    ),
+
+    linear-gradient(
+      0deg,
+      #141414 0%,
+      transparent 30%
+    ),
+
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.45),
+      transparent 25%
+    );
+
+}
+
+
+.hero-content {
+
+  position: absolute;
+
+  z-index: 2;
+
+  left: 4%;
+
+  top: 50%;
+
+  transform:
+    translateY(-38%);
+
+  max-width: 570px;
+
+}
+
+
+.hero-kicker {
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  letter-spacing: 7px;
+
+  margin-bottom: 20px;
+
+}
+
+
+.birthday-title {
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(58px, 8vw, 112px);
+
+  line-height: .82;
+
+  letter-spacing: 4px;
+
+  margin-bottom: 28px;
+
+  text-shadow:
+    2px 3px 8px #000;
+
+}
+
+
+.hero-description {
+
+  max-width: 510px;
+
+  font-size: 17px;
+
+  line-height: 1.55;
+
+  color: #eee;
+
+  text-shadow:
+    1px 1px 5px #000;
+
+}
+
+
+.hero-buttons {
+
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 25px;
+
+}
+
+
+.play-btn,
+.info-btn {
+
+  border: 0;
+
+  border-radius: 4px;
+
+  padding: 12px 25px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+}
+
+
+.play-btn {
+
+  background: #fff;
+
+  color: #000;
+
+}
+
+
+.info-btn {
+
+  background:
+    rgba(109,109,110,.7);
+
+  color: #fff;
+
+}
+
+
+.play-btn:hover {
+
+  background: #ddd;
+
+}
+
+
+.info-btn:hover {
+
+  background:
+    rgba(109,109,110,.95);
+
+}
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.content {
+  position: relative;
+  z-index: 3;
+  margin-top: 0px;
+}
+
+
+.birthday-message {
+
+  margin:
+    0 4% 45px;
+
+  padding: 34px;
+
+  border-radius: 5px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(35,35,35,.96),
+      rgba(20,20,20,.7)
+    );
+
+  border-left:
+    4px solid var(--red);
+
+  max-width: 950px;
+
+}
+
+
+.section-kicker {
+
+  color: var(--red);
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+}
+
+
+.birthday-message h2 {
+
+  margin: 10px 0;
+
+  font-size: 26px;
+
+}
+
+
+.birthday-message p {
+
+  color: #ccc;
+
+  max-width: 800px;
+
+  line-height: 1.6;
+
+  font-size: 14px;
+
+}
+
+
+/* =====================================================
+   ROWS
+===================================================== */
+
+.media-row,
+.video-row {
+
+  margin:
+    0 4% 45px;
+
+}
+
+
+.row-heading {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 12px;
+
+}
+
+
+.row-heading h2 {
+
+  font-size: 20px;
+
+}
+
+
+.row-heading span {
+
+  color: #999;
+
+  font-size: 12px;
+
+}
+
+
+.card-row,
+.poster-row {
+
+  display: flex;
+
+  gap: 8px;
+
+  overflow-x: auto;
+
+  padding:
+    7px 0 15px;
+
+  scrollbar-width: none;
+
+}
+
+
+.card-row::-webkit-scrollbar,
+.poster-row::-webkit-scrollbar {
+
+  display: none;
+
+}
+
+
+.media-card,
+.poster-card {
+
+  flex: 0 0 auto;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #fff;
+
+  cursor: pointer;
+
+  position: relative;
+
+  text-align: left;
+
+}
+
+
+/* =====================================================
+   MEMORY CARDS
+===================================================== */
+
+.media-card {
+
+  width: 260px;
+
+  border-radius: 4px;
+
+  overflow: hidden;
+
+  transition:
+    transform .25s,
+    z-index .25s;
+
+}
+
+
+.media-card:hover {
+
+  transform: scale(1.07);
+
+  z-index: 5;
+
+}
+
+
+.media-card img {
+
+  width: 100%;
+
+  height: 145px;
+
+  display: block;
+
+  object-fit: cover;
+
+}
+
+
+.media-card span {
+
+  display: block;
+
+  position: absolute;
+
+  bottom: 8px;
+
+  left: 10px;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  text-shadow:
+    0 2px 5px #000;
+
+}
+
+
+/* =====================================================
+   POSTERS
+===================================================== */
+
+.poster-card {
+
+  width: 230px;
+
+  height: 330px;
+
+  display: flex;
+
+  align-items: flex-end;
+
+}
+
+
+.poster-card img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 4px;
+
+  transition:
+    transform .25s;
+
+}
+
+
+.poster-card:hover img {
+
+  transform: scale(1.05);
+
+}
+
+
+.poster-number {
+
+  position: absolute;
+
+  left: 8px;
+
+  bottom: -1px;
+
+  font-size: 105px;
+
+  font-weight: 800;
+
+  line-height: .75;
+
+  color: #000;
+
+  -webkit-text-stroke:
+    2px #aaa;
+
+  text-shadow:
+    2px 2px 0 #fff;
+
+}
+
+
+/* =====================================================
+   VIDEO ROW
+===================================================== */
+
+.video-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(220px, 1fr));
+
+  gap: 10px;
+
+}
+
+
+.video-card {
+
+  width: 100%;
+
+  border: 0;
+
+  background: transparent;
+
+  color: white;
+
+  cursor: pointer;
+
+  text-align: left;
+
+}
+
+
+.video-thumb {
+  height: 190px;
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+  background: #181818;
+  border: 1px solid #292929;
+}
+
+.video-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.big-play {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.92);
+
+  color: #111;
+
+  display: grid;
+  place-items: center;
+
+  padding-left: 4px;
+
+  opacity: .9;
+
+  transition: transform .2s ease;
+}
+
+.video-card:hover .big-play {
+  transform:
+    translate(-50%, -50%)
+    scale(1.1);
+}
+
+
+.big-play {
+
+  width: 58px;
+
+  height: 58px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255,255,255,.92);
+
+  color: #111;
+
+  display: grid;
+
+  place-items: center;
+
+  padding-left: 4px;
+
+  opacity: .85;
+
+  transition:
+    transform .2s;
+
+}
+
+
+.video-card:hover
+.big-play {
+
+  transform: scale(1.1);
+
+}
+
+
+.video-card > span:last-child {
+
+  display: block;
+
+  margin-top: 10px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+  padding:
+    80px 4% 45px;
+
+  color: #777;
+
+}
+
+
+footer .netflix-logo {
+
+  margin-bottom: 18px;
+
+}
+
+
+footer p {
+
+  font-size: 13px;
+
+  margin-bottom: 8px;
+
+}
+
+
+.footer-small {
+
+  color: #555;
+
+}
+
+
+/* =====================================================
+   MODALS
+===================================================== */
+
+.modal {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 500;
+
+  background:
+    rgba(0,0,0,.9);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 30px;
+
+}
+
+
+.close-modal {
+
+  position: fixed;
+
+  top: 25px;
+
+  right: 30px;
+
+  width: 42px;
+
+  height: 42px;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255,255,255,.1);
+
+  color: #fff;
+
+  font-size: 30px;
+
+  cursor: pointer;
+
+  z-index: 501;
+
+}
+
+
+.modal-content {
+
+  max-width: 90vw;
+
+  max-height: 85vh;
+
+}
+
+
+.modal-image,
+.modal-video {
+
+  max-width: 90vw;
+
+  max-height: 85vh;
+
+  border-radius: 5px;
+
+  object-fit: contain;
+
+}
+
+
+.letter {
+
+  max-width: 650px;
+
+  background: #181818;
+
+  padding: 55px;
+
+  border-radius: 7px;
+
+  box-shadow:
+    0 15px 70px rgba(0,0,0,.7);
+
+}
+
+
+.letter-label {
+
+  color: var(--red);
+
+  font-weight: 800;
+
+  font-size: 12px;
+
+  letter-spacing: 3px;
+
+}
+
+
+.letter h2 {
+
+  font-size: 35px;
+
+  margin:
+    18px 0 25px;
+
+}
+
+
+.letter p {
+
+  color: #ddd;
+
+  line-height: 1.7;
+
+  margin-bottom: 18px;
+
+}
+
+
+.letter .signature {
+
+  color: #fff;
+
+  font-weight: 700;
+
+  margin-top: 30px;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 800px) {
+
+
+  .navbar {
+
+    height: 58px;
+
+    padding:
+      0 18px;
+
+  }
+
+
+  .nav-left {
+
+    gap: 13px;
+
+  }
+
+
+  .nav-left a:nth-of-type(n+3) {
+
+    display: none;
+
+  }
+
+
+  .nav-left .netflix-logo {
+
+    font-size: 24px;
+
+  }
+
+
+  .kids-label {
+
+    display: none;
+
+  }
+
+
+  .hero {
+
+    height: 80vh;
+
+    min-height: 570px;
+
+  }
+
+
+  .hero-content {
+
+    top: 54%;
+
+    left: 5%;
+
+    right: 5%;
+
+  }
+
+
+  .hero-overlay {
+
+    background:
+
+      linear-gradient(
+        90deg,
+        rgba(0,0,0,.85),
+        rgba(0,0,0,.35)
+      ),
+
+      linear-gradient(
+        0deg,
+        #141414 0%,
+        transparent 45%
+      );
+
+  }
+
+
+  .birthday-title {
+
+    font-size:
+      clamp(55px,15vw,90px);
+
+  }
+
+
+  .hero-description {
+
+    font-size: 14px;
+
+  }
+
+
+  .birthday-message {
+
+    margin:
+      0 5% 35px;
+
+    padding: 25px;
+
+  }
+
+
+  .media-row,
+  .video-row {
+
+    margin-left: 5%;
+
+    margin-right: 5%;
+
+  }
+
+
+  .media-card {
+
+    width: 205px;
+
+  }
+
+
+  .media-card img {
+
+    height: 115px;
+
+  }
+
+
+  .poster-card {
+
+    width: 170px;
+
+    height: 245px;
+
+  }
+
+
+  .video-grid {
+
+    display: flex;
+
+    overflow-x: auto;
+
+  }
+
+
+  .video-card {
+
+    min-width: 260px;
+
+  }
+
+
+  .profile-header {
+
+    padding: 22px;
+
+  }
+
+  .profile-header .netflix-logo {
+  width: 105px;
+}
+
+
+  .profile-list {
+
+    gap: 12px;
+
+  }
+
+
+  .profile-card {
+
+    width: 145px;
+
+  }
+
+
+  .profile-image-wrap {
+
+    width: 125px;
+
+    height: 125px;
+
+  }
+
+
+  .profile-content h1 {
+
+    margin-bottom: 32px;
+
+  }
+
+
+  .letter {
+
+    padding:
+      35px 25px;
+
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+
+  .nav-left a {
+
+    display: none;
+
+  }
+
+
+  .nav-left a:first-of-type {
+
+    display: block;
+
+  }
+
+
+  .hero {
+
+    min-height: 560px;
+
+  }
+
+
+  .hero-buttons button {
+
+    padding:
+      10px 17px;
+
+  }
+
+
+  .birthday-message h2 {
+
+    font-size: 21px;
+
+  }
+
+}

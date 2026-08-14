@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Lakshu Birthday</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     INTRO VIDEO
+===================================================== -->
+
+<section id="intro-screen" class="screen intro-screen">
+
+  <video
+    id="intro-video"
+    class="intro-video"
+    autoplay
+    playsinline
+  >
+    <source src="video.mp4" type="video/mp4">
+  </video>
+
+  <div class="intro-overlay">
+
+    <img
+  src="netflix.png"
+  alt="Netflix"
+  class="netflix-logo"
+>
+
+    <button id="skip-intro" class="skip-btn">
+      Skip Intro
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     PROFILE SCREEN
+===================================================== -->
+
+<section
+  id="profiles-screen"
+  class="screen profiles-screen hidden"
+>
+
+  <header class="profile-header">
+
+  <img
+    src="netflix.png"
+    alt="Netflix"
+    class="netflix-logo"
+  >
+
+</header>
+
+
+  <main class="profile-content">
+
+    <h1>Who's watching?</h1>
+
+
+    <div class="profile-list">
+
+
+      <!-- ==============================================
+           PROFILE 1
+      =============================================== -->
+
+      <button
+        class="profile-card profile-choice"
+        data-profile="birthday"
+      >
+
+        <div class="profile-image-wrap">
+
+          <img
+            src="img1.jpg"
+            alt="Lakshana G"
+            class="profile-image"
+          >
+
+        </div>
+
+        <span class="profile-name">
+          Lakshana G
+        </span>
+
+      </button>
+
+
+      <!-- ==============================================
+           PROFILE 2
+      =============================================== -->
+
+      <button
+        class="profile-card profile-choice"
+        data-profile="kanimaa"
+      >
+
+        <div class="profile-image-wrap">
+
+          <img
+            src="imgKanimaa.jpg"
+            alt="Kanimaa"
+            class="profile-image"
+          >
+
+        </div>
+
+        <span class="profile-name">
+          Kanimaa
+        </span>
+
+      </button>
+
+
+    </div>
+
+    <p class="profile-hint">
+      Select your profile
+    </p>
+
+  </main>
+
+</section>
+
+
+
+<!-- =====================================================
+     MAIN NETFLIX HOME
+===================================================== -->
+
+<section
+  id="home-screen"
+  class="screen home-screen hidden"
+>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+
+  <div class="nav-left">
+
+      <button
+    id="back-to-profiles"
+    class="back-profile-btn"
+    title="Switch Profile"
+  >
+    ←
+  </button>
+
+  <img
+    src="netflix.png"
+    alt="Netflix"
+    class="netflix-logo"
+  >
+
+
+    <a href="#home">
+      Home
+    </a>
+
+    <a href="#memories">
+      TV Shows
+    </a>
+
+    <a href="#memories">
+      Movies
+    </a>
+
+    <a href="#birthday">
+      New & Popular
+    </a>
+
+    <a href="#memories">
+      My List
+    </a>
+
+  </div>
+
+
+  <div class="nav-right">
+
+    <button
+      class="icon-btn"
+      aria-label="Search"
+    >
+      ⌕
+    </button>
+
+
+    <span class="kids-label">
+      Birthday Mode
+    </span>
+
+
+    <img
+      id="nav-avatar"
+      class="nav-avatar"
+      src="img1.jpg"
+      alt="Profile"
+    >
+
+  </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<header class="hero">
+
+
+  <img
+    id="hero-image"
+    class="hero-image"
+    src="img2.jpg"
+    alt=""
+  >
+
+
+  <div class="hero-overlay"></div>
+
+
+  <div class="hero-content">
+
+
+    <p class="hero-kicker">
+      LAKSHANA G
+    </p>
+
+
+    <h1
+      id="birthday-title"
+      class="birthday-title"
+    >
+      HAPPY<br>
+      BIRTHDAY
+    </h1>
+
+
+    <p
+      id="hero-description"
+      class="hero-description"
+    >
+      Another year of you, another year of beautiful memories waiting to be made. <strong>Happy Birthday, my favourite person.</strong>
+    </p>
+
+
+    <div class="hero-buttons">
+
+
+      <button
+        id="play-message"
+        class="play-btn"
+      >
+
+        <span>
+          ▶
+        </span>
+
+        Play
+
+      </button>
+
+
+      <button
+        id="more-info"
+        class="info-btn"
+      >
+
+        <span>
+          ⓘ
+        </span>
+
+        More Info
+
+      </button>
+
+
+    </div>
+
+
+  </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     CONTENT
+===================================================== -->
+
+<main class="content">
+
+
+
+<!-- =====================================================
+     BIRTHDAY MESSAGE
+===================================================== -->
+
+<section
+  id="birthday"
+  class="birthday-message"
+>
+
+  <div>
+
+    <span class="section-kicker">
+      For my Rebel
+    </span>
+
+
+    <h2 id="birthday-heading">
+      For the main character of today ❤️
+    </h2>
+
+
+    <p id="birthday-description">
+
+      Happy Birthday!
+
+      May your new season be filled with
+      unforgettable moments, crazy adventures,
+      beautiful memories, and everything you've
+      been wishing for.
+
+    </p>
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MEMORIES
+===================================================== -->
+
+<section
+  id="memories"
+  class="media-row"
+>
+
+
+  <div class="row-heading">
+
+    <h2>
+      Memories starring you
+    </h2>
+
+    <span>
+      See all ›
+    </span>
+
+  </div>
+
+
+
+  <div class="card-row">
+
+
+    <button class="media-card">
+
+      <img
+        id="memory1"
+        src="img3.jpg"
+        alt="Memory 1"
+      >
+
+      <span>
+        Episode 01
+      </span>
+
+    </button>
+
+
+    <button class="media-card">
+
+      <img
+        id="memory2"
+        src="img4.jpg"
+        alt="Memory 2"
+      >
+
+      <span>
+        Episode 02
+      </span>
+
+    </button>
+
+
+    <button class="media-card">
+
+      <img
+        id="memory3"
+        src="img5.jpg"
+        alt="Memory 3"
+      >
+
+      <span>
+        Episode 03
+      </span>
+
+    </button>
+
+
+    <button class="media-card">
+
+      <img
+        id="memory4"
+        src="img6.jpg"
+        alt="Memory 4"
+      >
+
+      <span>
+        Episode 04
+      </span>
+
+    </button>
+
+
+    <button class="media-card">
+
+      <img
+        id="memory5"
+        src="img7.jpg"
+        alt="Memory 5"
+      >
+
+      <span>
+        Episode 05
+      </span>
+
+    </button>
+
+
+    <button class="media-card">
+
+      <img
+        id="memory6"
+        src="img8.jpg"
+        alt="Memory 6"
+      >
+
+      <span>
+        Episode 06
+      </span>
+
+    </button>
+
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     POSTERS
+===================================================== -->
+
+<section class="media-row">
+
+
+  <div class="row-heading">
+
+    <h2>
+      Because you deserve your own season
+    </h2>
+
+    <span>
+      More ›
+    </span>
+
+  </div>
+
+
+  <div class="poster-row">
+
+
+    <button class="poster-card">
+
+      <img
+        id="poster1"
+        src="img9.jpg"
+        alt="Memory 7"
+      >
+
+      <div class="poster-number">
+        1
+      </div>
+
+    </button>
+
+
+    <button class="poster-card">
+
+      <img
+        id="poster2"
+        src="img10.jpg"
+        alt="Memory 8"
+      >
+
+      <div class="poster-number">
+        2
+      </div>
+
+    </button>
+
+
+    <button class="poster-card">
+
+      <img
+        id="poster3"
+        src="img11.jpg"
+        alt="Memory 9"
+      >
+
+      <div class="poster-number">
+        3
+      </div>
+
+    </button>
+
+
+    <button class="poster-card">
+
+      <img
+        id="poster4"
+        src="img12.jpg"
+        alt="Memory 10"
+      >
+
+      <div class="poster-number">
+        4
+      </div>
+
+    </button>
+
+
+    <button class="poster-card">
+
+      <img
+        id="poster5"
+        src="img13.jpg"
+        alt="Memory 11"
+      >
+
+      <div class="poster-number">
+        5
+      </div>
+
+    </button>
+
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     VIDEOS
+===================================================== -->
+
+<section class="video-row">
+
+
+  <div class="row-heading">
+
+    <h2>
+      Special moments
+    </h2>
+
+    <span>
+      Watch ›
+    </span>
+
+  </div>
+
+
+  <div class="video-grid">
+
+  <button
+    class="video-card"
+    data-video="vid1.mp4"
+  >
+    <div class="video-thumb">
+
+      <video
+        muted
+        preload="metadata"
+        playsinline
+      ></video>
+
+      <span class="big-play">▶</span>
+
+    </div>
+
+    <span>Birthday Episode 01</span>
+  </button>
+
+
+  <button
+    class="video-card"
+    data-video="vid2.mp4"
+  >
+    <div class="video-thumb">
+
+      <video
+        muted
+        preload="metadata"
+        playsinline
+      ></video>
+
+      <span class="big-play">▶</span>
+
+    </div>
+
+    <span>Birthday Episode 02</span>
+  </button>
+
+
+  <button
+    class="video-card"
+    data-video="vid3.mp4"
+  >
+    <div class="video-thumb">
+
+      <video
+        muted
+        preload="metadata"
+        playsinline
+      ></video>
+
+      <span class="big-play">▶</span>
+
+    </div>
+
+    <span>Birthday Episode 03</span>
+  </button>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+  <div class="netflix-logo">
+    NETFLIX
+  </div>
+
+  <p>
+    Made with ❤️ for the birthday girl.
+  </p>
+
+  <p class="footer-small">
+    Your loving Thalapathy.
+  </p>
+
+</footer>
+
+
+</main>
+
+</section>
+
+
+
+<!-- =====================================================
+     IMAGE / VIDEO MODAL
+===================================================== -->
+
+<div
+  id="media-modal"
+  class="modal hidden"
+>
+
+  <button
+    id="close-modal"
+    class="close-modal"
+  >
+    ×
+  </button>
+
+
+  <div class="modal-content">
+
+    <img
+      id="modal-image"
+      class="modal-image hidden"
+      alt="Memory"
+    >
+
+
+    <video
+      id="modal-video"
+      class="modal-video hidden"
+      controls
+      playsinline
+    ></video>
+
+  </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     BIRTHDAY LETTER
+===================================================== -->
+
+<div
+  id="message-modal"
+  class="modal hidden"
+>
+
+
+  <button
+    id="close-message"
+    class="close-modal"
+  >
+    ×
+  </button>
+
+
+  <div class="letter">
+
+
+    <span class="letter-label">
+      NETFLIX ORIGINAL
+    </span>
+
+
+    <h2 id="letter-name">
+      Dear Birthday Girl,
+    </h2>
+
+
+    <p>
+      Happy Birthday! 🎂
+    </p>
+
+
+    <p id="letter-message">
+
+      If life were a Netflix series,
+      you'd definitely be the character
+      everyone waits for every week.
+
+    </p>
+
+
+    <p>
+
+      Here's to another season full of
+      laughter, adventures, memories,
+      unexpected plot twists and lots
+      of happiness.
+
+    </p>
+
+
+    <p
+      id="letter-signature"
+      class="signature"
+    >
+      — Yours Thalapathy ❤️
+    </p>
+
+
+  </div>
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
